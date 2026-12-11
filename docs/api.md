@@ -64,6 +64,8 @@ The callbacks run in sequence on the calling thread. The audio and speech callba
 
 Pass `escape_role` to let a reader leave an active `table`, `list`, `figure`, or `aside` during playback. The callback receives the current `EpubNarrationCue` after each delivered audio chunk or text cue in one of those structures. Return `None` to continue, or return an active role to resume immediately after its innermost matching SMIL structure on the selected page. Returning a role that is absent raises `ValueError`. Use `chunk_frames` to control how soon a request can take effect during recorded audio.
 
+Opening a PDF with 8 or more pages extracts pages in parallel. The `DOC_EX_THREADS` environment variable sets the worker count: a positive integer is used as given (capped at 64 and at the page count), and `1` disables parallelism. When it is unset, empty or not a positive integer, the default is the number of available cores, up to 8. The variable is read on each `open()`. It changes only speed, not the extracted result.
+
 ## Fast text extraction
 
 ```python
